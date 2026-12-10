@@ -1,5 +1,15 @@
 # Contributing
 
+Contributions are welcome: bug reports, fixes, new fixtures, and documentation. safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev).
+
+## How to contribute
+
+1. Open an [issue](https://github.com/ghostland-dev/safebump/issues) for a bug or a proposal. For a wrong verdict, include the package name, both versions, and the line of your code that was misjudged.
+2. Fork the repository and create a branch from `master`.
+3. Make the change, add or extend a fixture test that covers it, and run `npm test`.
+4. Commit the regenerated `dist/` when `src/` changed.
+5. Open a [pull request](https://github.com/ghostland-dev/safebump/pulls). CI runs the suite on Ubuntu, macOS, and Windows.
+
 safebump is a Node 18+ TypeScript project. The test suite does not use the network. It feeds fixture declaration files straight into `analyzePackage`.
 
 ## Setup

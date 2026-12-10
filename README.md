@@ -1,4 +1,14 @@
-# safebump
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="safebump logo" width="96" height="96">
+</p>
+
+<h1 align="center">safebump</h1>
+
+<p align="center">
+  <a href="https://ghostland-dev.github.io/safebump/">Documentation</a> ·
+  <a href="docs/contributing.md">Contributing</a> ·
+  Developed by <a href="https://github.com/ghostland-dev">Ismail Mouyahada</a>
+</p>
 
 **Will this dependency upgrade break *your* code?** safebump answers before you merge, line by line.
 
@@ -151,6 +161,14 @@ npm test        # builds, then runs the test suite on fixtures (no network)
 ```
 
 `dist/safebump.cjs` is a single dependency-free bundle (TypeScript compiler included), so the Action needs no install step.
+
+## Contributing
+
+Contributions are welcome: bug reports, fixes, new fixtures, and documentation. Open an [issue](https://github.com/ghostland-dev/safebump/issues) or a pull request. The [contributor guide](docs/contributing.md) covers the setup, fixtures, conventions, and CI.
+
+## Author
+
+safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev).
 
 ## License
 

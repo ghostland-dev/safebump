@@ -12,7 +12,7 @@
     "prepublishOnly": "npm test"
   },
   "keywords": ["dependabot", "renovate", "breaking-changes", "dependencies", "upgrade", "semver", "typescript", "github-action", "ci"],
-  "author": "ghostland-dev",
+  "author": "Ismail Mouyahada (https://github.com/ghostland-dev)",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/ghostland-dev/safebump.git" },
   "devDependencies": {

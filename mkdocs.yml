@@ -4,7 +4,8 @@ site_url: https://ghostland-dev.github.io/safebump/
 repo_url: https://github.com/ghostland-dev/safebump
 repo_name: ghostland-dev/safebump
 edit_uri: edit/master/docs/
-copyright: MIT
+site_author: Ismail Mouyahada
+copyright: Developed by Ismail Mouyahada. Released under the MIT License. Contributions are welcome.
 
 docs_dir: docs
 
@@ -18,9 +19,10 @@ nav:
 theme:
   name: material
   language: en
+  logo: assets/logo-mark.svg
+  favicon: assets/logo.svg
   icon:
     repo: fontawesome/brands/github
-    logo: material/shield-check
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

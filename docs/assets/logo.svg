@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="safebump-logo-title">
+  <title id="safebump-logo-title">safebump</title>
+  <defs>
+    <linearGradient id="safebump-logo-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3dcc7a"/>
+      <stop offset="1" stop-color="#1b7f4e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#safebump-logo-fill)" stroke="url(#safebump-logo-fill)" stroke-width="2" stroke-linejoin="round" d="M32 4 56 13v17c0 14.6-9.8 25.3-24 30C17.8 55.3 8 44.6 8 30V13z"/>
+  <path fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M32 16.5 45.5 32H38v14H26V32h-7.5z"/>
+</svg>

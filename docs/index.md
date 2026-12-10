@@ -1,3 +1,5 @@
+![safebump logo](assets/logo.svg){ .sb-logo width="88" height="88" }
+
 <p class="sb-kicker">Dependency upgrades</p>
 
 # safebump
@@ -126,4 +128,12 @@ npm test
 
 `npm test` builds, then runs the suite on fixtures. It does not use the network. `dist/safebump.cjs` is a single dependency-free bundle, TypeScript compiler included, so the Action needs no install step of its own.
 
-Build this site locally with `pip install -r requirements-docs.txt` and `mkdocs serve`. The [contributor guide](contributing.md) covers fixtures, conventions, and CI.
+Build this site locally with `pip install -r requirements-docs.txt` and `mkdocs serve`.
+
+## Contributing
+
+Contributions are welcome: bug reports, fixes, new fixtures, and documentation. Open an [issue](https://github.com/ghostland-dev/safebump/issues) or a [pull request](https://github.com/ghostland-dev/safebump/pulls). The [contributor guide](contributing.md) covers the setup, fixtures, conventions, and CI.
+
+## Author
+
+safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev). It is released under the MIT License.

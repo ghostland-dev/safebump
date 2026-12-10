@@ -11,6 +11,11 @@
   --md-hue: 150;
 }
 
+.md-typeset .sb-logo {
+  display: block;
+  margin: 0 0 0.8rem;
+}
+
 .sb-kicker {
   margin: 0 0 0.4rem;
   font-size: 0.72rem;
