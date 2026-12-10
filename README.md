@@ -126,6 +126,15 @@ It is static analysis, so it does not replace your tests. It tells you where to 
 - [ ] Python (PyPI) and Go modules
 - [ ] Monorepos: check every workspace in one run
 
+## Documentation
+
+| | |
+|---|---|
+| [Architecture](docs/architecture.md) | pipeline, API surface, diff kinds, call-site matching, differential type-check, verdicts, JSON report |
+| [CLI](docs/cli.md) | commands, flags, exit codes |
+| [GitHub Action](docs/github-action.md) | inputs, outputs, comment updates, how a breaking upgrade fails the job |
+| [Contributing](CONTRIBUTING.md) | build, fixtures, what CI checks |
+
 ## Development
 
 ```bash
