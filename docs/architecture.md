@@ -240,4 +240,4 @@ Each finding is `{ severity, file, line, message, code, detail, source, kind }`.
 
 `scripts/bundle.mjs` deletes `dist/`, bundles `src/cli.ts` with esbuild to `dist/safebump.cjs` (CommonJS, target Node 18, shebang, no legal comments), then copies every `lib.*.d.ts` from the installed TypeScript package next to the bundle. The compiler looks for those libs beside the `typescript` implementation, which is inside the bundle, so they have to ship in `dist/`. The file is marked executable.
 
-`npm test` runs `tsc` and the bundle, then `node --test test/*.test.mjs`. The tests call `analyzePackage` with fixture typings and never touch the network. CI runs that on Ubuntu, macOS, and Windows, for Node 18, 20, and 22, and on Ubuntu + Node 22 it fails if `dist/` drifted from the committed bundle.
+`npm test` runs `tsc` and the bundle, then `node --test test/api.test.mjs`. The tests call `analyzePackage` with fixture typings and never touch the network. CI runs that on Ubuntu, macOS, and Windows, for Node 18, 20, and 22, and on Ubuntu + Node 22 it fails if `dist/` drifted from the committed bundle.

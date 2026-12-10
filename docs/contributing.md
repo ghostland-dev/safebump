@@ -9,7 +9,7 @@ npm ci
 npm test
 ```
 
-`npm test` compiles `src/` to `build/` with `tsc`, bundles `dist/safebump.cjs`, then runs `node --test test/*.test.mjs`.
+`npm test` compiles `src/` to `build/` with `tsc`, bundles `dist/safebump.cjs`, then runs `node --test test/api.test.mjs`. The test file is named explicitly: Node 18 and 20 do not expand a glob themselves, and `npm` on Windows does not either. Add a new test file to the `test` script in `package.json`.
 
 Run a single test by name:
 

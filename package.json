@@ -8,7 +8,7 @@
   "engines": { "node": ">=18.17" },
   "scripts": {
     "build": "tsc -p . && node scripts/bundle.mjs",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run build && node --test test/api.test.mjs",
     "prepublishOnly": "npm test"
   },
   "keywords": ["dependabot", "renovate", "breaking-changes", "dependencies", "upgrade", "semver", "typescript", "github-action", "ci"],
