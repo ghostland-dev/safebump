@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://ghostland-dev.github.io/safebump/">Documentation</a> ·
   <a href="docs/contributing.md">Contributing</a> ·
-  Developed by <a href="https://github.com/ghostland-dev">Ismail Mouyahada</a>
+  Developed by <a href="https://github.com/ghostland-dev">Ismail Mouyahada</a> ·
+  <a href="https://www.linkedin.com/in/ismail-mouyahada/">LinkedIn</a>
 </p>
 
 **Will this dependency upgrade break *your* code?** safebump answers before you merge, line by line.
@@ -168,7 +169,7 @@ Contributions are welcome: bug reports, fixes, new fixtures, and documentation. 
 
 ## Author
 
-safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev).
+safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev). You can reach him on [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/).
 
 ## License
 

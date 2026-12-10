@@ -136,4 +136,4 @@ Contributions are welcome: bug reports, fixes, new fixtures, and documentation. 
 
 ## Author
 
-safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev). It is released under the MIT License.
+safebump is developed and maintained by [Ismail Mouyahada](https://github.com/ghostland-dev). You can reach him on [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/). The project is released under the MIT License.

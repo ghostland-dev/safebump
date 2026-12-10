@@ -49,6 +49,15 @@ theme:
     - content.code.copy
     - toc.follow
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ghostland-dev
+      name: Ismail Mouyahada on GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/ismail-mouyahada/
+      name: Ismail Mouyahada on LinkedIn
+
 extra_css:
   - stylesheets/extra.css
 
