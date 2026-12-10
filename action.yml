@@ -1,0 +1,95 @@
+name: 'safebump'
+description: 'Tells you on every Dependabot / Renovate PR whether the dependency upgrade breaks YOUR code, line by line.'
+author: 'ghostland-dev'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  working-directory:
+    description: 'Directory containing package.json'
+    default: '.'
+  base-ref:
+    description: 'Branch to compare against (defaults to the PR base branch)'
+    default: ''
+  comment:
+    description: 'Post (or update) a comment on the pull request'
+    default: 'true'
+  fail-on-breaking:
+    description: 'Fail the check when the upgrade breaks your code'
+    default: 'true'
+  typecheck:
+    description: 'Run the differential type-check (needs dependencies installed for best results)'
+    default: 'true'
+  github-token:
+    description: 'Token used to comment on the PR'
+    default: ${{ github.token }}
+
+outputs:
+  verdict:
+    description: 'safe | review | breaking | unknown'
+    value: ${{ steps.run.outputs.verdict }}
+  safe:
+    description: '"true" when no change touches your code (handy for auto-merge)'
+    value: ${{ steps.run.outputs.safe }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Fetch base branch
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        BASE: ${{ inputs.base-ref || github.base_ref }}
+      run: |
+        if [ -n "$BASE" ]; then
+          git fetch --no-tags --depth=1 origin "+refs/heads/$BASE:refs/remotes/origin/$BASE" || true
+        fi
+
+    - name: Run safebump
+      id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        BASE: ${{ inputs.base-ref || github.base_ref }}
+        TYPECHECK: ${{ inputs.typecheck }}
+      run: |
+        args=(pr --format markdown --output "$RUNNER_TEMP/safebump.md" --json-output "$RUNNER_TEMP/safebump.json")
+        [ -n "$BASE" ] && args+=(--base "origin/$BASE")
+        [ "$TYPECHECK" != "true" ] && args+=(--no-typecheck)
+        set +e
+        node "$GITHUB_ACTION_PATH/dist/safebump.cjs" "${args[@]}" > /dev/null
+        code=$?
+        set -e
+        if [ "$code" = "1" ]; then echo "::error::safebump failed"; exit 1; fi
+        verdict=$(node -e "console.log(require(process.argv[1]).verdict)" "$RUNNER_TEMP/safebump.json")
+        count=$(node -e "console.log(require(process.argv[1]).packages.length)" "$RUNNER_TEMP/safebump.json")
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        echo "count=$count" >> "$GITHUB_OUTPUT"
+        if [ "$verdict" = "safe" ]; then echo "safe=true" >> "$GITHUB_OUTPUT"; else echo "safe=false" >> "$GITHUB_OUTPUT"; fi
+        cat "$RUNNER_TEMP/safebump.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Comment on the pull request
+      if: inputs.comment == 'true' && github.event.pull_request.number && steps.run.outputs.count != '0'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        set +e
+        id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+          --jq '.[] | select(.body | contains("<!-- safebump-report -->")) | .id' | tail -n1)
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/safebump.md" > /dev/null
+        else
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/safebump.md" > /dev/null
+        fi
+        [ $? -ne 0 ] && echo "::warning::safebump could not comment on the PR (does the workflow have 'pull-requests: write'?)"
+        exit 0
+
+    - name: Fail on breaking upgrade
+      if: inputs.fail-on-breaking == 'true' && steps.run.outputs.verdict == 'breaking'
+      shell: bash
+      run: |
+        echo "::error::This dependency upgrade breaks your code. See the safebump report."
+        exit 1

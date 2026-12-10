@@ -1,0 +1,23 @@
+{
+  "name": "safebump",
+  "version": "0.1.0",
+  "description": "Know if a dependency upgrade breaks YOUR code before you merge it. Diffs the package API and checks every call site.",
+  "type": "module",
+  "bin": { "safebump": "dist/safebump.cjs" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "build": "tsc -p . && node scripts/bundle.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": ["dependabot", "renovate", "breaking-changes", "dependencies", "upgrade", "semver", "typescript", "github-action", "ci"],
+  "author": "ghostland-dev",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ghostland-dev/safebump.git" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "~5.9.3"
+  }
+}
