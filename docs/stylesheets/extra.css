@@ -1,0 +1,25 @@
+:root {
+  --md-primary-fg-color: #1b7f4e;
+  --md-primary-fg-color--light: #3dcc7a;
+  --md-primary-fg-color--dark: #0e5c36;
+  --md-accent-fg-color: #1b7f4e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #3dcc7a;
+  --md-accent-fg-color: #3dcc7a;
+  --md-hue: 150;
+}
+
+.sb-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-top: 3px solid var(--md-primary-fg-color);
+}

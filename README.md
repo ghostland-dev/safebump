@@ -128,12 +128,20 @@ It is static analysis, so it does not replace your tests. It tells you where to 
 
 ## Documentation
 
-| | |
+The reference is a GitHub Pages site, built from `docs/` with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). Once the repository is on GitHub, set **Settings → Pages → Source** to **GitHub Actions**. Pushes to `master` that change the docs publish to <https://ghostland-dev.github.io/safebump/>.
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve          # http://127.0.0.1:8000
+```
+
+| Page | |
 |---|---|
+| [Home](docs/index.md) | what safebump does, and the recommended workflow |
 | [Architecture](docs/architecture.md) | pipeline, API surface, diff kinds, call-site matching, differential type-check, verdicts, JSON report |
 | [CLI](docs/cli.md) | commands, flags, exit codes |
 | [GitHub Action](docs/github-action.md) | inputs, outputs, comment updates, how a breaking upgrade fails the job |
-| [Contributing](CONTRIBUTING.md) | build, fixtures, what CI checks |
+| [Contributing](docs/contributing.md) | build, fixtures, what CI checks |
 
 ## Development
 
